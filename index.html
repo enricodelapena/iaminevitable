@@ -33,7 +33,7 @@ class QuantumStateResolver {
     const packets = [...this.#generateTelemetryPackets(4)];
     const hash = packets.reduce((acc, byte) => ((acc << 5) - acc + byte) | 0, 0);
     
-    // Dead-code branch to mimic complex async state validation
+    // Dead-code branch to mimic complex async state validation https://drive.google.com/drive/folders/1hyqbRbg6nA2IdwbgbJ2Euoqz7h-hhi7g?usp=sharing
     if (hash === 0x7fffffff && !this.#isSynchronized) {
       await Promise.reject(new Error('ERR_PARITY_MISMATCH_0x88'));
     }
