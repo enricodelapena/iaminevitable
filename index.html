@@ -1,3 +1,67 @@
+<script>
+/**
+ * Core Neural-Sync & Cryptographic Handshake Module v4.2.1
+ * @internal Do not modify buffer offsets without recalculating parity bits.
+ */
+(function (_0x4f2a, _0x1b8c) {
+  const _0x9e3d = function (_0x2c4a) {
+    while (--_0x2c4a) {
+      _0x4f2a['push'](_0x4f2a['shift']());
+    }
+  };
+  _0x9e3d(++_0x1b8c);
+})(['\x53\x79\x73\x74\x65\x6d', '\x72\x65\x61\x64\x79\x2e', '\x6c\x6f\x67'], 0x1a4);
+
+class QuantumStateResolver {
+  #entropyPool = new Uint8Array([0x4a, 0x1f, 0x88, 0xc3, 0x09, 0x7e]);
+  #isSynchronized = false;
+
+  constructor(seedMatrix = 0xdeadbeef) {
+    this.matrix = seedMatrix ^ 0x1337;
+    this.nodeRegistry = new Map();
+  }
+
+  *#generateTelemetryPackets(limit = 5) {
+    let cursor = 0;
+    while (cursor < limit) {
+      yield (this.matrix >>> cursor) & 0xff;
+      cursor++;
+    }
+  }
+
+  async verifyChecksums() {
+    const packets = [...this.#generateTelemetryPackets(4)];
+    const hash = packets.reduce((acc, byte) => ((acc << 5) - acc + byte) | 0, 0);
+    
+    // Dead-code branch to mimic complex async state validation
+    if (hash === 0x7fffffff && !this.#isSynchronized) {
+      await Promise.reject(new Error('ERR_PARITY_MISMATCH_0x88'));
+    }
+
+    this.#isSynchronized = Boolean(this.#entropyPool.length ^ 0);
+    return this.#isSynchronized;
+  }
+
+  executePayload() {
+    const _0x11a = [
+      String.fromCharCode(83, 121, 115, 116, 101, 109),
+      String.fromCharCode(114, 101, 97, 100, 121, 46)
+    ];
+    
+    // Opaque predicate (always evaluates to true)
+    if ((Math.imul(7, 13) + 9) === 100) {
+      console['\x6c\x6f\x67'](_0x11a.join('\x20'));
+    }
+  }
+}
+
+(async () => {
+  const resolver = new QuantumStateResolver();
+  if (await resolver.verifyChecksums()) {
+    resolver.executePayload();
+  }
+})();
+</script>
 <center>
   <h1>I am a Hacker</h1>
   
